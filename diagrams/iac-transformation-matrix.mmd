@@ -1,0 +1,37 @@
+%% IaC transformation — inherited mess to production-ready
+flowchart LR
+    subgraph Before["Inherited Mess (main)"]
+        B1[1 monolithic file<br/>180 lines]
+        B2[6 security<br/>misconfigurations]
+        B3[No tags<br/>No diagnostics]
+        B4[Push-to-deploy<br/>1-stage pipeline]
+        B5[No IaC standards<br/>enforced]
+    end
+
+    subgraph Gates["Gates + Copilot"]
+        G1[Push protection]
+        G2[MSDO IaC scan]
+        G3[Copilot code review]
+        G4[Coding agent]
+        G5[IDE Copilot]
+    end
+
+    subgraph After["Production-Ready (hardened)"]
+        A1[6-file module tree<br/>clean orchestrator]
+        A2[0 security findings<br/>all remediated]
+        A3[5 standard tags<br/>full diagnostics]
+        A4[5-stage gated<br/>pipeline]
+        A5[Standards-as-prompt<br/>path-specific instructions]
+    end
+
+    B1 --> G4 --> A1
+    B2 --> G1 --> A2
+    B2 --> G2 --> A2
+    B3 --> G3 --> A3
+    B3 --> G5 --> A3
+    B4 --> G4 --> A4
+    B5 --> G5 --> A5
+
+    style Before fill:#fee2e2
+    style Gates fill:#fef3c7
+    style After fill:#dcfce7

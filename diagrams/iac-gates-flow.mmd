@@ -1,0 +1,37 @@
+%% IaC Secure Loop — gate flow diagram
+flowchart TB
+    A[Platform engineer<br/>inherits IaC] --> B[Issue: audit &<br/>remediate IaC]
+    B --> C[Assign to @copilot<br/>or work in IDE]
+
+    C --> D[Agent commits<br/>remediation to branch]
+    D --> E{Gate 1: Push protection<br/>secret patterns}
+    E -->|secret detected| F[Push blocked<br/>hardcoded keys caught]
+    E -->|clean| G[PR opened]
+
+    G --> H{Gate 2: MSDO IaC scan<br/>Template Analyzer<br/>+ Terrascan}
+    G --> I{Gate 3: Copilot<br/>code review}
+    G --> J{Gate 4: Pipeline<br/>what-if preview}
+
+    H -->|misconfigs found| K[Required check<br/>blocks merge]
+    I -->|design gaps| L[Surfaced for<br/>human reviewer]
+    J -->|change preview| M[Reviewer sees<br/>infrastructure diff]
+
+    K --> N{Gate 5: Branch protection<br/>CODEOWNERS<br/>required reviews}
+    L --> N
+    M --> N
+
+    N -->|approved + green| O[Merge to main]
+    N -->|blocked| P[Iterate on PR]
+    P --> H
+
+    O --> Q[Deploy via<br/>gated pipeline]
+    Q --> R[Audit log →<br/>Sentinel / Defender]
+
+    style E fill:#fef3c7,stroke:#f59e0b
+    style H fill:#fef3c7,stroke:#f59e0b
+    style I fill:#fef3c7,stroke:#f59e0b
+    style J fill:#fef3c7,stroke:#f59e0b
+    style N fill:#fef3c7,stroke:#f59e0b
+    style F fill:#fee2e2,stroke:#dc2626
+    style K fill:#fee2e2,stroke:#dc2626
+    style O fill:#dcfce7,stroke:#16a34a
